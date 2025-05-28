@@ -467,7 +467,7 @@ int main()
 	printf("a[0]=%d, a[1]=%d, a[2]=%d, a[3]=%d", a[0], a[1], a[2], a[3]);
 }
 ```
-* 포인터dhk +++ 이용해 배열 값 입력
+* 포인터와 +++ 이용해 배열 값 입력
 ```
 #include <stdio.h>
 int main()
