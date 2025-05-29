@@ -485,6 +485,68 @@ int main()
 
 ***
 
+# 29~30강 | 2차원 배열과 포인터
+* 2차원 배열이란
+> [행]과 [열]로 구분한다.\
+> 배열은 순서대로 주소를 배정받지만 행의 변수명은 달라서 변의 부여된 시작 주소는 각각 다르다.
+```c
+#include <stdio.h>
+int main()
+{
+	int data[][3] = { 1,3,4,5,2,9,6,8,7 };
+	int* p = data[1];
+	int x, y;
+	x = *p;
+	y = *(p + 2);
+	printf("x+%d, y=%d\n", x, y);
+}
+```
+
+
 # 31~34강 | 포인터 배열
 > 배열의 요소가 포인터(메모리주소)로 이루어진 것
-
+```c
+#include <stdio.h>
+int main()
+{
+	static char* c[] = {"aaa","bbb","ccc"};
+	printf("%s", *(c + 1));
+}
+//cpp가 아닌 c로 작업
+```
+* 띄어쓰기도 배열공간 차지
+```c
+#include <stdio.h>
+int main()
+{
+	char* array1[2] = { "Good morning","C language" };
+	printf("%s\n", array1[0] + 5);
+	printf("%c\n", *(array1[1] + 6));
+}
+```
+* 배열의 주소를 담은 변수를 담은 포인터
+```c
+#include <stdio.h>
+int main()
+{
+	int a[2][3] = { {-3,14,5}, {1,-10,8} };
+	int* b[] = { a[0],a[1] };
+	int* p = b[1];
+	printf("%d\n", *b[1]);
+	printf("%d\n", *(++p)); //포인터가 담은 변수의 주소 연
+	printf("%d\n", *(--p - 2)); //포인터가 담은 변수의 주소 연산
+}
+```
+* 배열이 가진 값의 값 `**`
+```c
+#include <stdio.h>
+int main()
+{
+	int* arr[3];
+	int a = 12, b = 24, c = 36;
+	arr[0] = &a;
+	arr[1] = &b;
+	arr[2] = &c;
+	printf("%d\n", *arr[1] + **arr + 1);
+}
+```
