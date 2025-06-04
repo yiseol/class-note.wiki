@@ -407,6 +407,8 @@ return 0;
 ***
 
 # 23강 | 포인터
+> `*` 주소를 값으로 변환\
+> `&` 값을 주소로 변환
 ## 1. 포인터란
 > 메모리의 위치를 표현한 기호
 ## 2. 포인터 변수 선언
@@ -550,3 +552,81 @@ int main()
 	printf("%d\n", *arr[1] + **arr + 1);
 }
 ```
+
+***
+
+# 35강 | 구조체, 포인터 이동
+## 1) 구조체란
+> 여러 변수들을 모아서 하나의 객체를 구성할 때 사용하는 사용자 정의 타입 객체
+## 2) 구조체 구성 `struct`
+> struct 구조체명{멤버변수1...};
+## 3) 구조체 정의 및 사용
+* 1) 기본적인 사용법 `.`
+```c
+#include <stdio.h>
+int main()
+{
+	struct person //person 구조체 생성
+	{
+		char* name;
+		int age; //변수 선언
+	};
+	struct person user1; //person 구조체의 user라는 변수 생성(name과 age를 담고 있다)
+	user1.name = "h user";
+	printf("%s", user1.name);
+}
+```
+* 2) 간단한 구조체 변수 생성
+```c
+#include <stdio.h>
+int main()
+{
+	struct person //구조체 생성
+	{
+		char* name;
+		int age;
+	} test; //간단하게 구조체의 변수 생성
+	test.name = "h.user";
+	test.age = 40;
+	printf("%s:%d", test.name, test.age);
+}
+```
+* 3) 구조체의 변수를 포인터로 생성 `->`
+```c
+#include <stdio.h>
+int main()
+{
+	struct person
+	{
+		char* name;
+		int age;
+	};
+	struct person* p; //구조체 변수를 포인터로 선언
+	p->name = "test_2";
+	p->age = 40; //-> 사용해 값을 담
+	printf("%s:%d", p->name, p->age);
+}
+```
+* 4) 실전 문제
+```c
+#include <stdio.h>
+int main()
+{
+	struct list
+	{
+		int* fp;
+	} data, * p;
+	int x[] = { 100,200,300,400 };
+	p = &data; //p에 있던 fp는 없다고 생각, data를 가르키고 있기 때문
+	p->fp = x + 1; //x가 갖고 있던 주소값에 1을 더
+	printf("%d", *(++p->fp)); //p->fp가 하나의 변수이기에 ++변수이다.
+	return 0;
+}
+```
+
+***
+
+# 36강 | 배열포인터
+* 배열포인터란
+> 배열의 시작 주소값을 저장할 수 있는 포인터\
+> 2차원 배열의 구조(하나의 포인터일뿐)
