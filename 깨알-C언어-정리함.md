@@ -995,8 +995,119 @@ void main()
 # 53~57강 | 재귀함수
 * 재귀함수란
 > 함수 내에서 자기 함수를 다시 호출하는 함수\
-> 쌓아두었다가 일괄 처리
+> 박스라고 생각하고 밑에서부터 쌓아두었다가 일괄 처리\
+> 함수 안에 함수가 있다면 재귀함수 
+
+* 곱하기
+```c
+#include <stdio.h>
+int func(int num)
+{
+	if (num == 1)
+		return 1;
+	else
+		return num * func(num - 1); //num*f(num-1) 형태로 쌓고 상수가 나오면 위에서 아래로 계
+} 
+void main()
+{
+	int i;
+	for (i = 5; i >= 0; i--)
+	{
+		if (i % 2 == 1)
+			printf("func(%d) : % d\n", i, func(i));
+	}
+}
+```
+* 나눗셈의 나머지
+```c
+#include <stdio.h>
+int f(int n)
+{
+	if (n > 0)
+		return n % 10 + f(n / 10);
+	else
+		return 0;
+}
+void main()
+{
+	int result;
+	result = f(123);
+	printf("%d\n", result);
+}
+```
+* 뺄셈과 덧셈
+```c
+#include <stdio.h>
+int func(int n)
+{
+	if (n % 2 == 1)
+		n = n - 1;
+	if (n == 0)
+		return 0;
+	return(func(n - 2) + n);
+}
+int main()
+{
+	int result;
+	result = func(19);
+	printf("result = %d\n", result);
+}
+```
+* 상자 필요없는 코
+```c
+#include <stdio.h>
+int my(int i, int j)
+{
+	if (i < 3) i = j = 1;
+	else
+	{
+		i = i - 1;
+		j = j - i;
+		printf("%d, %d, ", i, j);
+		return my(i, j);
+	}
+}
+void main()
+{
+	my(5, 14);
+}
+```
+* 조건문
+```c
+#include <stdio.h>
+int recursion(int n)
+{
+	if (n < 5) return 1;
+	else if (n % 5 == 1)
+		return n + recursion(n - 1);
+	else recursion(n - 1);
+}
+void main()
+{
+	int n = recursion(16);
+	printf("%d", n);
+}
+```
 
 ***
 
 # 58~60강 | 중복 재귀함수
+> 함수 내에서 자기 함수를 두번 호출하는 함수\
+> 호출 함수를 두개로 나눠서 피라미드 형태로 아래로 계산하기
+
+* 연습 문제
+```c
+#include <stdio.h>
+int recur(int a, int b)
+{
+	if (a <= 1)
+		return a * b;
+	else
+		return a * recur(a - 1, b + 1) + recur(a - 1, b);
+}
+void main()
+{
+	int a = 3, b = 2;
+	printf("%d\n", recur(a, b));
+}
+```
