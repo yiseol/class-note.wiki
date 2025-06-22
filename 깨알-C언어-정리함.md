@@ -629,4 +629,374 @@ int main()
 # 36강 | 배열포인터
 * 배열포인터란
 > 배열의 시작 주소값을 저장할 수 있는 포인터\
-> 2차원 배열의 구조(하나의 포인터일뿐)
+> ex) int (*in) [3]: int형 배열포인터 in 선언 후 들어오는 모든 값을 논리적으로 3으로 나눈다(값을 나눔x, 값의 자리를 나눔)
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#define N 3
+int main(void)
+{
+	int (*in)[N], * out, sum = 0;
+	in = (int (*)[N]) malloc(N * N * sizeof(int)); //3*3 2차원 배열
+	out = (int*)in;
+	for (int i = 0; i < N * N; i++) out[i] = i;
+	for (int i = 0; i < N; i++)
+		sum += in[i][i];
+	printf("%d", sum);
+	return 0;
+}
+```
+* malloc 이란
+> 어떤 메모리를 할당해주는 것
+
+***
+
+# 37강 | 함수
+* 함수란
+> 반복적인 수행을 정의해 놓은 작은 프로그램 단위
+* 함수구조
+```c
+반환타입 함수명(인자들...)
+{
+  수행할 작업1
+  수행할 작업2
+}
+```
+> return: 반환한다. void: 반환하지 않는다. 
+
+```c
+#include <stdio.h>
+void swap(int a, int b) //반환을 하지 않는 타입이라서 아래 코드는 의미가 없다.
+{
+	int temp;
+	temp = a;
+	a = b;
+	b = temp;
+}
+int main()
+{
+	int k, j;
+	k = 3;
+	j = 2;
+	swap(k, j); //여기서 제어권은 위에 함수로 넘어간다.
+	printf("k = %d, j = %d", k, j); //결과값은 함수 전후 동일하다.
+}
+```
+
+***
+
+# 38강 | 함수와 반복문
+```c
+#include <stdio.h>
+int func(int n)
+{
+	if (n < 2)
+		return n;
+	else
+	{
+		int i, tmp, curent = 1, last = 0;
+		for (i = 2; i <= n; i++)
+		{
+			tmp = curent;
+			curent += last;
+			last = tmp;
+		}
+		return curent;
+	}
+}
+int main (void)
+{
+	int num;
+	printf("%d\n", func(5)); //함수 선언으로 제어권은 위 함수로 옴겨진다.
+	return 0;
+}
+```
+
+***
+
+# 39강 | 함수와 변수의 유효범위
+```c
+#include <stdio.h>
+int a = 1, b = 2, c = 3; //전역변수
+int f(void)
+{
+	int b, c;
+	a = b = c = 4; //해당 함수 안에는 a가 없기에 전역변수인 a의 값을 변경
+	return(a + b + c); //12 값이 리
+};
+int main(void)
+{
+	printf("%3d\n", f()); //%3d는 3칸 중 뒤부터 채우기, 함수로 제어권 넘어가기
+	printf("%3d%3d%3d\n", a, b, c);
+	return 0;
+}
+```
+
+***
+
+# 40~47강 | 함수에 주소전달
+* 리턴 시 연산자 우선순위
+```c
+#include <stdio.h>
+int f(int* i, int j)
+{
+	*i += 5;
+	return(2 * *i + ++j); //연산자 우선순위로 j=21, 2 곱하기 15는 30으로, 51 값이 리턴된다.
+}
+int main (void)
+{
+	int x = 10, y = 20;
+	printf("%d", f(&x, y));
+	printf("%d %d\n", x, y);
+}
+```
+* 함수 속 변수 확인
+```c
+#include <stdio.h>
+int foo(int a, int *b)
+{
+	int c;
+	*b = a + 1;
+	c = a - 1;
+	return c;
+}
+void main()
+{
+	int a = 5;
+	int b = 3;
+	int c = 0;
+	b = foo(a, &c);
+	c = foo(b, &a);
+	printf("a=%d b=%d c=%d", a, b, c);
+}
+```
+* 배열을 이용한 주소전달
+```c
+#include <stdio.h>
+void swap(int a, int* b)
+{
+	int temp;
+	temp = a;
+	a = *b;
+	*b = temp;
+};
+void main()
+{
+	int value = 3, list[4] = { 1,3,5,7 };
+	int i;
+	swap(value, &list[0]);
+	swap(list[2], &list[3]);
+	swap(value, &list[value]);
+	for (i = 0; i < 4; i++)
+		printf("%d", list[i]);
+}
+```
+* 포인터 집중 문제
+```c
+#include <stdio.h>
+void change(int* px, int* py, int pc, int pd)
+{
+	*px = *py + pd;
+	*py = pc + pd;
+	pc = *px + pd;
+	pd = *px + *py;
+}
+void main(void)
+{
+	int a = 10, b = 20, c = 30, d = 40;
+	change(&a, &b, c, d);
+	printf("a=%d, b=%d, c=%d, d=%d", a, b, c, d);
+}
+```
+* 배열 + 실수
+```
+#include <stdio.h>
+double h(double* f, int d, double x)
+{
+	int i;
+	double res = 0.0;
+	for (i = d - 1; i >= 0; i--)
+	{
+		res = res * x + f[i];
+	}
+	return res;
+}
+int main()
+{
+	double f[] = { 1,2,3,4 };
+	printf("%3.1f\n", h(f, 4, 2));
+	return 0;
+}
+```
+* 배열과 ++, -- 연산
+```c
+#include <stdio.h>
+void func(int* a, int b, int* c)
+{
+	int x;
+	x = *a;
+	*a = x++;
+	x = b;
+	b = ++x;
+	--(*c);
+}
+int main()
+{
+	int a, b, c[1];
+	a = 20;
+	b = 20;
+	c[0] = 20;
+	func(&a, b, c);
+	printf("a=%d b=%d c=%d", a, b, c[0]);
+	return 0;
+}
+```
+* () 위치 중요
+```c
+#include <stdio.h>
+void func(int* m, int* x, int y)
+{
+	int i = 0, n = 0;
+	y = *x;
+	n = *(m + 1) + (*m + 2); //주소 연산 + 주소가 가진 값에 연산
+	*x = ++n;
+}
+int main()
+{
+	int num[3] = { 1,3,6 };
+	int a = 10, b = 30;
+	func(num, &a, b);
+	printf("a=%d, b=%d\n", a, b);
+	return 0;
+}
+```
+
+***
+
+# 48강 | 함수가 주소를 리턴
+```c
+#include <stdio.h>
+int* func(int a, int* x)
+{
+	a = a + 10;
+	x = x + 1; //주소 연산
+	*x = *x * 2; //연산하여 주소의 값에 값을 넣기
+	return x;
+}
+int main()
+{
+	int i;
+	int x = 10;
+	int* p;
+	int a[100];
+	for (i = 0; i < 100; i++)
+		a[i] = i * 10;
+	p = func(x, a);
+	printf("sum=%d", x + a[0] + a[1] + p[0] + p[1]); //p의 시작주소는 a[1]이다.
+}
+```
+
+***
+
+# 49~52강 | STATIC 변수
+* static 변수란
+> 처음에만 초기, 그 이후로는 전역변수처럼 존재\
+> 초기값이 지정이 안되면 자동으로 0이 대입
+
+* 변수 초기값 구분 주의
+```
+#include <stdio.h>
+void funCount()
+{
+	int num = 0;
+	static int count;
+	printf("num=%d, count=%d\n", ++num, count++);
+}
+int main()
+{
+	int num;
+	for (num = 0;num < 2;num++)
+		funCount();
+	return 0;
+}
+```
+* 반복문 + static 변수
+```c
+#include <stdio.h>
+int fo(void)
+{
+	int var1 = 1;
+	static int var2 = 1;
+	return (var1++) + (var2++);
+}
+int main()
+{
+	int i = 0, sum = 0;
+	while (i < 3)
+	{
+		sum = sum + fo();
+		i++;
+	}
+	printf("sum=%d\n", sum);
+}
+```
+* 구분 연습
+```c
+#include <stdio.h>
+int funcA(int n)
+{
+	static int s = 1;
+	s *= n;
+	return s;
+}
+int funcB(int n)
+{
+	int s = 1;
+	s *= n;
+	return s;
+}
+int main()
+{
+	int s1, s2;
+	s1 = funcA(2);
+	printf("F1 = %d,", s1);
+	s1 = funcA(3);
+	printf("F2 = %d,", s1);
+	s2 = funcB(2);
+	printf("F3 = %d,", s2);
+	s2 = funcB(3);
+	printf("F4 = %d,", s2);
+}
+```
+* 전역 변수와 static 변수
+```c
+#include <stdio.h>
+int a = 10;
+int b = 20;
+int c = 30;
+void func(void)
+{
+	static int a = 100;
+	int b = 200;
+	a++;
+	b++;
+	c = a;
+}
+void main()
+{
+	func();
+	func();
+	printf("a=%d, b=%d, c=%d\n", a, b, c);
+}
+```
+
+***
+
+# 53~57강 | 재귀함수
+* 재귀함수란
+> 함수 내에서 자기 함수를 다시 호출하는 함수\
+> 쌓아두었다가 일괄 처리
+
+***
+
+# 58~60강 | 중복 재귀함수
