@@ -1095,8 +1095,8 @@ void main()
 > 함수 내에서 자기 함수를 두번 호출하는 함수\
 > 호출 함수를 두개로 나눠서 피라미드 형태로 아래로 계산하기
 
-* 연습 문제
-```c
+* 연습 문제(1)
+```c 
 #include <stdio.h>
 int recur(int a, int b)
 {
@@ -1109,5 +1109,37 @@ void main()
 {
 	int a = 3, b = 2;
 	printf("%d\n", recur(a, b));
+}
+```
+* 연습문제(2)
+```
+#include <stdio.h>
+int sub(int n)
+{
+	if (n == 0) return 0;
+	if (n == 1) return 1;
+	return (sub(n - 1) + sub(n - 2));
+}
+void main()
+{
+	int a = 0;
+	a = sub(4);
+	printf("%d", a);
+}
+```
+* 연습문제(3)
+```
+#include <stdio.h>
+int fib(int n)
+{
+	if (n == 0) return 0;
+	if (n == 1) return 1;
+	return(fib(n - 1) + fib(n - 2));
+}
+void main()
+{
+	int a;
+	a = fib(5);
+	printf("%d", a);
 }
 ```
