@@ -1,6 +1,6 @@
 # 1학년 수업
 ## 1학기 수업
-*[C프로그래밍언어](https://github.com/yiseol/class-note/wiki/%5B%EC%88%98%EC%97%85%5D-C%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D%EC%96%B8%EC%96%B4(%EA%B9%A8%EC%95%8CC%EC%96%B8%EC%96%B4%ED%8A%B9%EA%B0%95))
+* [C프로그래밍언어](https://github.com/yiseol/class-note/wiki/%5B%EC%88%98%EC%97%85%5D-C%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D%EC%96%B8%EC%96%B4(%EA%B9%A8%EC%95%8CC%EC%96%B8%EC%96%B4%ED%8A%B9%EA%B0%95))
 
 ## 2학기 수업
 
